@@ -6,6 +6,7 @@ import {
   githubUrl,
   profile,
   projects,
+  services,
   skillCategories,
   socialLinks,
 } from "@/data/home";
@@ -41,7 +42,7 @@ const intents: Intent[] = [
     id: "greeting",
     keywords: ["hi", "hello", "hey", "namaste", "good morning", "good evening"],
     reply: () =>
-      `Hi! I answer questions about ${firstName}'s career: experience, projects, skills, education and how to contact him.`,
+      `Hi! I answer questions about ${firstName}'s career and freelance work: experience, projects, skills, services and how to contact him.`,
   },
   {
     id: "about",
@@ -97,8 +98,15 @@ const intents: Intent[] = [
   },
   {
     id: "availability",
-    keywords: ["hire", "hiring", "available", "availability", "open to", "looking", "sde", "role", "remote", "relocate", "location", "where", "based", "notice"],
-    reply: () => `${profile.availability}. ${profile.location}.\n\n${contactReply()}`,
+    keywords: ["hire", "hiring", "available", "availability", "open to", "looking", "sde", "role", "remote", "relocate", "location", "where", "based", "notice", "language", "languages", "speak", "spoken", "hindi", "english"],
+    reply: () =>
+      `${profile.availability}. ${profile.location}. Works in ${profile.languages.join(" and ")}.\n\n${contactReply()}`,
+  },
+  {
+    id: "services",
+    keywords: ["freelance", "freelancer", "freelancing", "service", "services", "client", "clients", "website", "web app", "dashboard", "quote", "price", "cost", "budget", "business", "startup", "my company", "build my", "build me", "make my"],
+    reply: () =>
+      `${firstName} takes freelance projects remotely:\n${list(services.map((s) => `${s.title}: ${s.description}`))}\n\nShare your project details and he will reply with scope and cost.\n${contactReply()}`,
   },
   {
     id: "contact",
@@ -108,7 +116,7 @@ const intents: Intent[] = [
 ];
 
 const scopeReply = () =>
-  `I can only answer questions about ${firstName}'s career, like his experience, projects, skills, education or how to contact him. For anything else, email ${profile.email}.`;
+  `I can only answer questions about ${firstName}'s career, like his experience, projects, skills, freelance services or how to contact him. For anything else, email ${profile.email}.`;
 
 const normalize = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9.+#\s]/g, " ").replace(/\s+/g, " ")} `;
 const has = (text: string, word: string) => text.includes(` ${word} `) || (word.includes(" ") && text.includes(word));

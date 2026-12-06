@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Check, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Check, Languages, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 
 import { CopyButton } from "@/components/ui/CopyButton";
 import { Section } from "@/components/ui/Section";
@@ -97,7 +97,7 @@ export function Contact({ profile, socialLinks }: ContactProps) {
   }[] = [
     { id: "name", label: "Name", type: "text", autoComplete: "name", placeholder: "Your name" },
     { id: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@company.com" },
-    { id: "subject", label: "Subject", type: "text", autoComplete: "off", placeholder: "SDE-1 role at your company" },
+    { id: "subject", label: "Subject", type: "text", autoComplete: "off", placeholder: "Freelance project or SDE-1 role" },
   ];
 
   const details = [
@@ -117,13 +117,14 @@ export function Contact({ profile, socialLinks }: ContactProps) {
         ]
       : []),
     { icon: MapPin, label: "Location", value: profile.location, href: null, external: false },
+    { icon: Languages, label: "Languages", value: profile.languages.join(", "), href: null, external: false },
   ];
 
   return (
     <Section
       id="contact"
       title="Get in touch"
-      intro="Hiring for an SDE‑1, full stack, backend or frontend role? Send a message or email me directly."
+      intro="Hiring for an SDE‑1 or full stack role, or need a web app, dashboard or store built? Send a message, email or WhatsApp me."
     >
       <div className="reveal grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
@@ -211,7 +212,7 @@ export function Contact({ profile, socialLinks }: ContactProps) {
               id="contact-message"
               name="message"
               rows={5}
-              placeholder="Tell me about the role and your team"
+              placeholder="Tell me about your project or the role: what you need, timeline and budget"
               value={values.message}
               onChange={(event) => update("message", event.target.value)}
               aria-invalid={Boolean(errors.message)}

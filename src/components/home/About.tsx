@@ -25,7 +25,7 @@ export function About({ profile }: { profile: Profile }) {
             ))}
           </div>
 
-          <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+          <dl className="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
             <div>
               <dt className="text-[15px] text-muted">Education</dt>
               <dd className="mt-1">{profile.education}</dd>
@@ -37,6 +37,10 @@ export function About({ profile }: { profile: Profile }) {
             <div>
               <dt className="text-[15px] text-muted">Looking for</dt>
               <dd className="mt-1">{profile.availability}</dd>
+            </div>
+            <div>
+              <dt className="text-[15px] text-muted">Languages</dt>
+              <dd className="mt-1">{profile.languages.join(", ")}</dd>
             </div>
           </dl>
         </div>

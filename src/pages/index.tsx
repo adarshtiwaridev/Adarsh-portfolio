@@ -7,6 +7,7 @@ import { Contact } from "@/components/home/Contact";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
 import { Projects } from "@/components/home/Projects";
+import { Services } from "@/components/home/Services";
 import { Skills } from "@/components/home/Skills";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
@@ -21,6 +22,7 @@ import {
   navigation,
   profile,
   projects,
+  services,
   siteUrl,
   skillCategories,
   socialLinks,
@@ -35,9 +37,10 @@ const CommandPalette = dynamic(
   { ssr: false },
 );
 
-const title = "Adarsh Tiwari | Full Stack Software Engineer (Node.js, React, Next.js)";
+// Name first (most searches are for it), then the role + country that set this Adarsh Tiwari apart.
+const title = "Adarsh Tiwari | Full Stack Developer in India (Next.js, Node.js)";
 const description =
-  "Portfolio of Adarsh Tiwari, Full Stack Developer at GTech Solution. Live products built with Node.js, Express, React, Next.js, and MongoDB, including an EV platform on Web, Desktop, and Mobile.";
+  "Hire Adarsh Tiwari, a full stack developer in India, for web apps, admin dashboards and e-commerce built with Next.js, Node.js and MongoDB. Freelance or full-time.";
 const ogImage = `${siteUrl}/og.png`;
 
 const personSchema = {
@@ -48,6 +51,12 @@ const personSchema = {
   image: `${siteUrl}${profile.portrait.src}`,
   jobTitle: profile.role,
   worksFor: { "@type": "Organization", name: engineeringExperience[0].company },
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  knowsLanguage: profile.languages,
+  makesOffer: services.map((service) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: service.title, description: service.description },
+  })),
   description,
   email: `mailto:${profile.email}`,
   sameAs: socialLinks.map((link) => link.href),
@@ -93,7 +102,7 @@ export default function HomePage() {
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="Adarsh Tiwari, Full Stack Software Engineer. Next.js, Node.js, MongoDB."
+          content="Adarsh Tiwari portfolio homepage: Full Stack Software Engineer, open to SDE-1 roles and freelance projects."
         />
 
         <meta name="twitter:card" content="summary_large_image" />
@@ -128,6 +137,7 @@ export default function HomePage() {
           <About profile={profile} />
           <Skills categories={skillCategories} />
           <Projects projects={projects} />
+          <Services services={services} />
           <Experience items={engineeringExperience} />
           <Achievements
             achievements={achievements}

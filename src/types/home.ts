@@ -22,6 +22,13 @@ export type CommandAction = {
   keywords: string[];
 };
 
+export type Service = {
+  description: string;
+  /** One real result that backs the claim. */
+  proof: string;
+  title: string;
+};
+
 export type SkillCategory = {
   /** One line on where these skills get used. */
   description: string;
@@ -54,6 +61,8 @@ export type Profile = {
   availability: string;
   education: string;
   email: string;
+  /** Languages for client and team communication. */
+  languages: string[];
   location: string;
   name: string;
   portrait: {

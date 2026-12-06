@@ -8,6 +8,7 @@ import type {
   NavItem,
   Profile,
   Project,
+  Service,
   SkillCategory,
   SocialLink,
 } from "@/types/home";
@@ -18,6 +19,7 @@ export const navigation: NavItem[] = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#services", label: "Services" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
@@ -34,8 +36,9 @@ export const profile: Profile = {
     "I care about the parts users never see but always feel: fast responses, sensible access rules and APIs that frontend teams can rely on.",
   ],
   education: "B.Tech in Computer Science, 2023–2027",
-  location: "Based in India, open to remote",
-  availability: "Open to SDE-1 roles",
+  location: "India (IST, UTC+5:30), working remotely",
+  availability: "Open to SDE-1 roles and freelance projects",
+  languages: ["English", "Hindi"],
   email: "adarshtiwaridev01@gmail.com",
   resumeHref: "/Adarsh_Resume.pdf",
   // WhatsApp number with country code, digits only (used for wa.me links). Remove to hide WhatsApp.
@@ -123,9 +126,9 @@ export const projects: Project[] = [
     ctaLabel: "Visit platform",
     image: {
       src: "/projects/gnb-1.webp",
-      alt: "GNB EV Service Platform admin dashboard showing bookings and analytics",
+      alt: "GNB EV Service Platform live homepage with the EV battery and charger service booking form",
       width: 1440,
-      height: 690,
+      height: 900,
     },
   },
   {
@@ -144,9 +147,9 @@ export const projects: Project[] = [
     ctaLabel: "Live demo",
     image: {
       src: "/projects/edtech-1.webp",
-      alt: "Kodemates Learning Platform course catalogue page",
-      width: 1200,
-      height: 568,
+      alt: "Kodemates Learning Platform live homepage: Learn Without Boundaries, with Explore Courses button",
+      width: 1440,
+      height: 900,
     },
   },
   {
@@ -167,6 +170,32 @@ export const projects: Project[] = [
     href: "",
     repoHref: "https://github.com/adarshtiwaridev/Aurakriti",
     ctaLabel: "Live demo",
+  },
+];
+
+// Freelance offer. Every proof line comes from the projects and experience above; keep it that way.
+export const services: Service[] = [
+  {
+    title: "Web apps and SaaS platforms",
+    description:
+      "Full stack web applications with Next.js, React, Node.js and MongoDB, from first screen to production.",
+    proof: "GNB EV platform: one backend serving Web, Desktop and Mobile apps",
+  },
+  {
+    title: "Admin dashboards",
+    description: "Role-based dashboards for bookings, orders, inventory and business analytics.",
+    proof: "25% faster admin task completion after the GNB dashboard redesign",
+  },
+  {
+    title: "E-commerce and payments",
+    description: "Online stores with cart, checkout, payment gateway integration and invoicing.",
+    proof: "Aurakriti: open-source store with checkout, payments and invoices",
+  },
+  {
+    title: "REST APIs and authentication",
+    description:
+      "Secure Node.js and Express APIs with JWT login, role-based access, validation and documentation.",
+    proof: "4 production backend modules shipped at GTech Solution",
   },
 ];
 
