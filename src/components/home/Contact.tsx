@@ -16,7 +16,6 @@ type ContactProps = {
 type Status = "idle" | "loading" | "success" | "error";
 type Errors = Partial<Record<keyof ContactFormValues, string>>;
 
-const WEB3FORMS_ACCESS_KEY = "e4e20790-2ff6-4927-9944-59e512cebbdb";
 const emptyForm: ContactFormValues = { name: "", email: "", subject: "", message: "" };
 
 const fieldClass =
@@ -66,24 +65,24 @@ export function Contact({ profile, socialLinks }: ContactProps) {
     setFeedback("");
 
     try {
-      // Web3Forms' free plan only accepts browser submissions (server calls get 403); the access key is public by design.
-      // FormData keeps this a "simple" CORS request: a JSON body triggers a preflight that Web3Forms' Cloudflare rejects.
-      const body = new FormData();
-      body.append("access_key", WEB3FORMS_ACCESS_KEY);
-      body.append("name", values.name.trim());
-      body.append("email", values.email.trim());
-      body.append("subject", `Portfolio Contact: ${values.subject.trim()}`);
-      body.append("message", values.message.trim());
-      body.append("from_name", `${values.name.trim()} (Portfolio)`);
-      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          subject: values.subject.trim(),
+          message: values.message.trim(),
+        }),
+      });
       const payload: { message?: string; success?: boolean } = await response.json().catch(() => ({}));
 
       if (!response.ok || !payload.success) {
-        throw new Error(`Couldn't send the message. Please email ${profile.email} instead.`);
+        throw new Error(payload.message || `Couldn't send the message. Please email ${profile.email} instead.`);
       }
 
       setStatus("success");
-      setFeedback("Thanks for reaching out. I'll reply soon.");
+      setFeedback(payload.message || "Thanks for reaching out. I'll reply soon.");
       setValues(emptyForm);
     } catch (error) {
       setStatus("error");
