@@ -16,6 +16,7 @@ type ContactProps = {
 type Status = "idle" | "loading" | "success" | "error";
 type Errors = Partial<Record<keyof ContactFormValues, string>>;
 
+const WEB3FORMS_ACCESS_KEY = "e4e20790-2ff6-4927-9944-59e512cebbdb";
 const emptyForm: ContactFormValues = { name: "", email: "", subject: "", message: "" };
 
 const fieldClass =
@@ -65,22 +66,27 @@ export function Contact({ profile, socialLinks }: ContactProps) {
     setFeedback("");
 
     try {
-      const response = await fetch("/api/contact", {
+      // Web3Forms' free plan only accepts browser submissions (server calls get 403); the access key is public by design.
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
           name: values.name.trim(),
           email: values.email.trim(),
-          subject: values.subject.trim(),
+          subject: `Portfolio Contact: ${values.subject.trim()}`,
           message: values.message.trim(),
+          from_name: `${values.name.trim()} (Portfolio)`,
         }),
       });
-      const payload: { message?: string } = await response.json().catch(() => ({}));
+      const payload: { message?: string; success?: boolean } = await response.json().catch(() => ({}));
 
-      if (!response.ok) throw new Error(payload.message || "Unable to send message.");
+      if (!response.ok || !payload.success) {
+        throw new Error(`Couldn't send the message. Please email ${profile.email} instead.`);
+      }
 
       setStatus("success");
-      setFeedback(payload.message || "Thanks for reaching out. I'll reply soon.");
+      setFeedback("Thanks for reaching out. I'll reply soon.");
       setValues(emptyForm);
     } catch (error) {
       setStatus("error");
