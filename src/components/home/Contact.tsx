@@ -67,18 +67,15 @@ export function Contact({ profile, socialLinks }: ContactProps) {
 
     try {
       // Web3Forms' free plan only accepts browser submissions (server calls get 403); the access key is public by design.
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: `Portfolio Contact: ${values.subject.trim()}`,
-          message: values.message.trim(),
-          from_name: `${values.name.trim()} (Portfolio)`,
-        }),
-      });
+      // FormData keeps this a "simple" CORS request: a JSON body triggers a preflight that Web3Forms' Cloudflare rejects.
+      const body = new FormData();
+      body.append("access_key", WEB3FORMS_ACCESS_KEY);
+      body.append("name", values.name.trim());
+      body.append("email", values.email.trim());
+      body.append("subject", `Portfolio Contact: ${values.subject.trim()}`);
+      body.append("message", values.message.trim());
+      body.append("from_name", `${values.name.trim()} (Portfolio)`);
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
       const payload: { message?: string; success?: boolean } = await response.json().catch(() => ({}));
 
       if (!response.ok || !payload.success) {
