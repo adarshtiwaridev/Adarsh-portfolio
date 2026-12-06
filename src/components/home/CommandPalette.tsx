@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Search } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import type { CommandAction } from "@/types/home";
 
 type CommandPaletteProps = {
   activeIndex: number;
   filteredActions: CommandAction[];
-  isOpen: boolean;
   onClose: () => void;
   onQueryChange: (value: string) => void;
   onSelect: (action: CommandAction) => void;
@@ -13,10 +14,11 @@ type CommandPaletteProps = {
   setActiveIndex: (index: number) => void;
 };
 
+const kbd = "rounded border border-line bg-surface px-1.5 py-0.5 text-[11px]";
+
 export function CommandPalette({
   activeIndex,
   filteredActions,
-  isOpen,
   onClose,
   onQueryChange,
   onSelect,
@@ -26,34 +28,25 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
     inputRef.current?.focus();
-  }, [isOpen]);
-
-  if (!isOpen) {
-    return null;
-  }
+  }, []);
 
   return (
     <div
-      aria-hidden={!isOpen}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--canvas-elevated)]/40 px-4 pt-[15vh] backdrop-blur-md"
+      className="palette-overlay fixed inset-0 z-50 flex items-start justify-center bg-bg/70 px-4 pt-[15vh]"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="command-palette-title"
-        className="w-full max-w-2xl rounded-2xl border border-[var(--border-soft)] bg-[var(--canvas)] shadow-[0_16px_64px_rgba(0,0,0,0.25)] overflow-hidden"
+        aria-label="Command palette"
+        className="palette-panel w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[var(--border-soft)] px-4 py-3">
-          <Search size={20} className="text-[var(--text-muted)]" />
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Search size={18} aria-hidden="true" className="text-muted" />
           <label htmlFor="command-search" className="sr-only">
-            Search command palette
+            Search commands
           </label>
           <input
             id="command-search"
@@ -61,62 +54,48 @@ export function CommandPalette({
             type="search"
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search commands, projects, or links..."
-            className="flex-1 bg-transparent text-lg text-[var(--text-strong)] outline-none placeholder:text-[var(--text-soft)] placeholder:font-light"
+            placeholder="Search sections and links"
+            className="flex-1 bg-transparent text-base text-fg outline-none placeholder:text-muted"
           />
         </div>
 
         <ul role="listbox" aria-label="Command results" className="max-h-[50vh] overflow-y-auto p-2">
           {filteredActions.length === 0 ? (
-            <li className="px-4 py-8 text-center text-sm text-[var(--text-soft)]">
-              No results found for "{query}".
+            <li className="px-3 py-6 text-center text-sm text-muted">
+              No results for &ldquo;{query}&rdquo;.
             </li>
           ) : (
             filteredActions.map((action, index) => (
-              <li key={action.id}>
+              <li key={action.id} role="presentation">
                 <button
                   type="button"
                   role="option"
                   aria-selected={activeIndex === index}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => onSelect(action)}
-                  className={`flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-150 ${
-                    activeIndex === index
-                      ? "bg-[var(--surface-muted)] text-[var(--text-strong)]"
-                      : "text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-strong)]"
-                  }`}
+                  className={cn(
+                    "flex w-full flex-col rounded-lg px-3 py-2 text-left transition-colors duration-150",
+                    activeIndex === index ? "bg-surface-2" : "hover:bg-surface-2",
+                  )}
                 >
-                  <span className="flex flex-col gap-0.5">
-                    <span className="font-medium">{action.label}</span>
-                    {action.description && (
-                      <span className="text-xs text-[var(--text-soft)]">
-                        {action.description}
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-wider text-[var(--text-soft)] bg-[var(--surface-muted)] px-2 py-1 rounded-md border border-[var(--border-soft)]">
-                    {action.kind}
-                  </span>
+                  <span className="text-sm font-medium">{action.label}</span>
+                  <span className="text-[13px] text-muted">{action.description}</span>
                 </button>
               </li>
             ))
           )}
         </ul>
-        
-        <div className="flex items-center gap-4 border-t border-[var(--border-soft)] bg-[var(--surface-muted)] px-4 py-3 text-xs text-[var(--text-soft)]">
-          <div className="flex items-center gap-1.5">
-            <kbd className="kbd !bg-[var(--canvas)] !py-0.5 !px-1.5 !text-[10px]">↑</kbd>
-            <kbd className="kbd !bg-[var(--canvas)] !py-0.5 !px-1.5 !text-[10px]">↓</kbd>
-            <span>to navigate</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <kbd className="kbd !bg-[var(--canvas)] !py-0.5 !px-1.5 !text-[10px]">Enter</kbd>
-            <span>to select</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <kbd className="kbd !bg-[var(--canvas)] !py-0.5 !px-1.5 !text-[10px]">Esc</kbd>
-            <span>to close</span>
-          </div>
+
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-[13px] text-muted">
+          <span>
+            <kbd className={kbd}>↑</kbd> <kbd className={kbd}>↓</kbd> navigate
+          </span>
+          <span>
+            <kbd className={kbd}>Enter</kbd> select
+          </span>
+          <span>
+            <kbd className={kbd}>Esc</kbd> close
+          </span>
         </div>
       </div>
     </div>

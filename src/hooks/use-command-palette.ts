@@ -71,11 +71,12 @@ export function useCommandPalette(
       return;
     }
 
-    window.open(
-      action.href,
-      "_blank",
-      action.kind === "external" ? "noopener,noreferrer" : undefined
-    );
+    if (action.href.startsWith("mailto:")) {
+      window.location.href = action.href;
+      return;
+    }
+
+    window.open(action.href, "_blank", "noopener,noreferrer");
   }, [closePalette]);
 
   useEffect(() => {

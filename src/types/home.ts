@@ -1,5 +1,3 @@
-export type ThemeMode = "light" | "dark";
-
 export type NavItem = {
   href: `#${string}`;
   label: string;
@@ -13,14 +11,6 @@ export type SocialLink = {
 export type HeroHighlight = {
   label: string;
   value: string;
-  detail?: string;
-};
-
-export type ProofPoint = HeroHighlight;
-
-export type Principle = {
-  title: string;
-  description: string;
 };
 
 export type CommandAction = {
@@ -28,50 +18,20 @@ export type CommandAction = {
   label: string;
   description: string;
   href: string;
-  kind: "anchor" | "external" | "info";
+  kind: "anchor" | "external";
   keywords: string[];
 };
 
-export type AboutItem = {
-  title: string;
-  description: string;
-  date?: string;
-  category: "Education" | "Focus" | "Philosophy" | "Objective";
-};
-
 export type SkillCategory = {
-  label: string;
-  details: string;
-  skills: { name: string; level: number }[];
-};
-
-export type CaseStudy = {
-  projectName: string;
-  problem: string;
-  architecture: string;
-  features: string[];
-  challenges: string[];
-  solution: string;
-  results: string[];
-  learning: string[];
-};
-
-export type ProcessStep = {
-  title: string;
+  /** One line on where these skills get used. */
   description: string;
+  label: string;
+  skills: string[];
 };
 
 export type GitHubMetric = {
   label: string;
   value: string;
-  description: string;
-};
-
-export type CodingProfile = {
-  platform: string;
-  url: string;
-  badge: string;
-  stats: { label: string; value: string }[];
 };
 
 export type Achievement = {
@@ -84,43 +44,18 @@ export type Certification = {
   title: string;
   issuer: string;
   date: string;
-  href: string;
+  /** Certificate image; every certificate links to it. */
   image: string;
 };
 
-export type Testimonial = {
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-};
-
-export type MetricDatum = {
-  label: string;
-  tone: "violet" | "emerald" | "sky" | "amber";
-  value: number;
-};
-
-export type GitHubStats = {
-  commits: number;
-  contributions: number;
-  pullRequests: number;
-  topLanguages: MetricDatum[];
-};
-
-export type LeetCodeStats = {
-  distribution: MetricDatum[];
-  streak: number;
-  totalSolved: number;
-};
-
 export type Profile = {
+  /** About section paragraphs. */
+  about: string[];
   availability: string;
+  education: string;
   email: string;
-  intro: string;
   location: string;
   name: string;
-  heroStack?: string[];
   portrait: {
     alt: string;
     height: number;
@@ -129,6 +64,8 @@ export type Profile = {
   };
   resumeHref: string;
   role: string;
+  /** WhatsApp number with country code, digits only. Omit to hide WhatsApp links. */
+  whatsapp?: string;
   summary: string;
 };
 
@@ -140,19 +77,12 @@ export type ExperienceItem = {
   role: string;
 };
 
-export type DesignRole = {
-  focus: string;
-  impact: string;
-  organization: string;
-  period: string;
-  title: string;
-};
-
 export type Project = {
+  /** Label for the live-link button. Only rendered when `href` is a real URL. */
   ctaLabel: string;
   headline: string;
   href: string;
-  image: {
+  image?: {
     alt: string;
     height: number;
     src: string;
@@ -160,27 +90,14 @@ export type Project = {
   };
   metrics: string[];
   name: string;
+  /** Long-form write-up. A /projects/<slug> page is generated only when this is set. */
+  caseStudy?: {
+    slug: string;
+    sections: { heading: string; paragraphs: string[] }[];
+  };
   repoHref?: string;
   stack: string[];
-  summary: string;
-  video: {
-    poster: string;
-    src: string;
-  };
-  impact?: string;
   status?: string;
-  features?: string[];
-  caseStudyId?: string;
-};
-
-export type RecruiterAction = {
-  cta?: {
-    href: string;
-    label: string;
-  };
-  id: string;
-  label: string;
-  reply: string;
 };
 
 export type ContactFormValues = {

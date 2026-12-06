@@ -1,188 +1,98 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(:root:not(.light), :root:not(.light) *));
+
+/*
+ * Design tokens. Dark is the default canvas ("night shift on a live system"):
+ * green-black ink, one electric-blue accent. `.light` on <html> swaps to the
+ * mineral-paper theme. Without JS the page stays dark.
+ *
+ * Contrast (WCAG AA, text >= 4.5:1), checked:
+ *   dark:  muted #9aa8a2 on #0b0f0e 7.8:1, accent #6d8eff on #0b0f0e 6.4:1, on #19211e 5.5:1
+ *   light: muted #4f5e58 on #e7ece6 5.7:1, accent #1f4fd1 on #e7ece6 5.7:1
+ */
 :root {
   color-scheme: dark;
-  --canvas: #000000;
-  --canvas-elevated: rgba(10, 10, 10, 0.85);
-  --surface: rgba(24, 24, 27, 0.75);
-  --surface-strong: rgba(39, 39, 42, 0.9);
-  --surface-muted: rgba(255, 255, 255, 0.04);
-  --shell-border: rgba(255, 255, 255, 0.08);
-  --border-soft: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --text-strong: #ffffff;
-  --text-muted: #a1a1aa;
-  --text-soft: #71717a;
-  --accent-strong: #ffffff;
-  --accent-secondary: #a1a1aa;
-  --accent-tertiary: #52525b;
-  --spotlight-color: rgba(255, 255, 255, 0.08);
-  --spotlight-edge: rgba(255, 255, 255, 0.1);
-  --page-background: #000000;
-  --page-foreground: var(--text-strong);
+  --bg: #0b0f0e;
+  --surface: #121816;
+  --surface-2: #19211e;
+  --line: #222d29;
+  --line-strong: #34433e;
+  --fg: #edf2ef;
+  --muted: #9aa8a2;
+  --accent: #6d8eff;
+  --accent-fg: #0b0f0e;
+  --ok: #5fd0a0;
+  --glow: rgba(109, 142, 255, 0.14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root.light {
   color-scheme: light;
-  --canvas: #f9fafc;
-  --canvas-elevated: rgba(255, 255, 255, 0.94);
-  --surface: rgba(255, 255, 255, 0.84);
-  --surface-strong: rgba(255, 255, 255, 0.96);
-  --surface-muted: rgba(15, 23, 42, 0.06);
-  --shell-border: rgba(148, 163, 184, 0.16);
-  --border-soft: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(71, 85, 105, 0.18);
-  --text-strong: #0f172a;
-  --text-muted: #475569;
-  --text-soft: #64748b;
-  --accent-strong: #7c3aed;
-  --accent-secondary: #0ea5e9;
-  --accent-tertiary: #38bdf8;
-  --spotlight-color: rgba(56, 189, 248, 0.14);
-  --spotlight-edge: rgba(148, 163, 184, 0.16);
-  --page-background:
-    radial-gradient(circle at 16% 18%, rgba(96, 165, 250, 0.12), transparent 24%),
-    radial-gradient(circle at 82% 20%, rgba(168, 85, 247, 0.08), transparent 22%),
-    radial-gradient(circle at 52% 80%, rgba(34, 211, 238, 0.08), transparent 22%),
-    linear-gradient(180deg, #fafbfd 0%, #f5f7fb 50%, #eef3fb 100%);
-  --page-foreground: var(--text-strong);
+  --bg: #e7ece6;
+  --surface: #f4f7f3;
+  --surface-2: #dce3dd;
+  --line: #cbd4ce;
+  --line-strong: #b4bfb9;
+  --fg: #16231f;
+  --muted: #4f5e58;
+  --accent: #1f4fd1;
+  --accent-fg: #ffffff;
+  --ok: #146546;
+  --glow: rgba(31, 79, 209, 0.08);
 }
 
-:root.dark {
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not(.dark) {
-    color-scheme: light;
-    --canvas: #f8fafc;
-    --canvas-elevated: rgba(255, 255, 255, 0.82);
-    --surface: rgba(255, 255, 255, 0.78);
-    --surface-strong: rgba(255, 255, 255, 0.92);
-    --surface-muted: rgba(15, 23, 42, 0.04);
-    --shell-border: rgba(15, 23, 42, 0.08);
-    --border-soft: rgba(15, 23, 42, 0.1);
-    --border-strong: rgba(15, 23, 42, 0.16);
-    --text-strong: #0f172a;
-    --text-muted: #334155;
-    --text-soft: #64748b;
-    --accent-strong: #7c3aed;
-    --accent-secondary: #059669;
-    --accent-tertiary: #0284c7;
-    --spotlight-color: rgba(59, 130, 246, 0.12);
-    --spotlight-edge: rgba(255, 255, 255, 0.35);
-    --page-background:
-      radial-gradient(circle at 18% 18%, rgba(251, 191, 36, 0.12), transparent 22%),
-      radial-gradient(circle at 82% 20%, rgba(125, 211, 252, 0.16), transparent 24%),
-      linear-gradient(180deg, #fbfdff 0%, #f4f7fb 48%, #eef4fb 100%);
-    --page-foreground: var(--text-strong);
-  }
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
-  background: var(--page-background);
-  color: var(--page-foreground);
-  font-family: var(--font-sans), "Avenir Next", "Helvetica Neue", sans-serif;
+  /* clip, not hidden: full-bleed hero layers can't cause sideways scroll, and sticky still works. */
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition:
-    background-color 500ms ease-in-out,
-    color 500ms ease-in-out,
-    background-image 500ms ease-in-out;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.24);
-  color: #f8fbff;
-}
-
-:where(body, a, button, input, textarea, select, [data-card], .spotlight-panel, .hero-pill, .hero-button-primary, .hero-button-secondary, .hero-social-chip) {
-  transition:
-    color 200ms ease-out,
-    background-color 200ms ease-out,
-    border-color 200ms ease-out,
-    box-shadow 200ms ease-out,
-    opacity 200ms ease-out;
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.9);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
-[data-card] {
-  border-radius: 1.5rem;
-  border: 1px solid var(--border-soft);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-strong) 40%, transparent),
-    color-mix(in srgb, var(--surface) 10%, transparent)
-  );
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.05),
-    0 4px 16px rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+/* Theme toggle: show the icon for the theme you would switch to. Dark is the default. */
+.theme-icon-moon {
+  display: none;
 }
-
-.floating-nav {
-  position: fixed;
-  top: 1.5rem;
-  z-index: 50;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--canvas-elevated) 60%, transparent);
-  border: 1px solid var(--border-soft);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+:root.light .theme-icon-moon {
+  display: block;
 }
-
-.grid-shell {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 80rem;
-  padding-inline: 1.5rem;
-}
-
-.section-space {
-  padding-block: 5rem;
-}
-
-.kbd {
-  border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-muted);
-  padding: 0.25rem 0.65rem;
-  font-family: var(--font-mono), "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.shell-header {
-  border-bottom: 1px solid var(--shell-border);
-  background: color-mix(in srgb, var(--canvas-elevated) 88%, transparent);
-}
-
-.shell-footer {
-  border-top: 1px solid var(--shell-border);
+:root.light .theme-icon-sun {
+  display: none;
 }
 
 .skip-link {
@@ -190,401 +100,441 @@ select {
   left: 1rem;
   top: 1rem;
   z-index: 60;
-  transform: translateY(-160%);
-  border-radius: 999px;
-  background: var(--text-strong);
-  color: var(--canvas);
-  padding: 0.75rem 1rem;
-  font-weight: 700;
-  transition: transform 180ms ease;
+  transform: translateY(-200%);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
 }
-
 .skip-link:focus {
   transform: translateY(0);
 }
 
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
-  background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
-  padding: 0.45rem 0.95rem;
-  color: color-mix(in srgb, var(--accent-secondary) 72%, var(--text-strong));
+/* Glass: used only for the nav, the hero system panel and the contact panel.
+   In the components layer so utilities (e.g. border-x-0) can override it. */
+@layer components {
+  .glass {
+    background: color-mix(in srgb, var(--surface) 62%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Hero atmosphere: a dot field fading out from the top right, and one soft light. */
+  .hero-field {
+    background-image: radial-gradient(color-mix(in srgb, var(--fg) 16%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 70% at 75% 35%, #000 20%, transparent 75%);
+  }
+  .hero-light {
+    background: radial-gradient(ellipse 45% 50% at 72% 42%, var(--glow), transparent 70%);
+  }
 }
 
-.hero-cta-card {
-  border-radius: 2rem;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.08);
-  backdrop-filter: blur(24px);
+/*
+ * Motion. One curve. The hero has one load sequence (text rises, then the wires
+ * draw). Below the fold, motion is driven by scroll position only (no JS), and only
+ * where the browser supports it; everything else gets the static layout.
+ */
+.rise {
+  animation: rise 500ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
-.hero-stack-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  color: var(--text-strong);
-  padding: 0.6rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+.wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wire-draw 800ms var(--ease) 350ms forwards;
 }
-
-.hero-heading-accent {
-  background:
-    linear-gradient(120deg, var(--text-strong), var(--accent-tertiary) 54%, var(--accent-strong));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.wire-2 {
+  animation-delay: 430ms;
 }
-
-.hero-button-primary,
-.hero-button-secondary,
-.hero-social-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  border-radius: 999px;
-  font-weight: 600;
+.wire-3 {
+  animation-delay: 510ms;
 }
-
-.hero-button-primary {
-  background: var(--text-strong);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--text-strong) 15%, transparent);
-  color: var(--canvas);
-  padding: 0.8rem 1.25rem;
+.wire-end {
+  opacity: 0;
+  animation: fade-in 240ms var(--ease) 950ms forwards;
 }
-
-.hero-button-primary:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.04);
+@keyframes wire-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-
-.hero-button-secondary,
-.hero-social-chip {
-  border: 1px solid var(--border-soft);
-  background: color-mix(in srgb, var(--surface-muted) 92%, transparent);
-  color: var(--text-strong);
-  padding: 0.9rem 1.2rem;
-}
-
-.hero-button-secondary:hover,
-.hero-social-chip:hover {
-  border-color: color-mix(in srgb, var(--accent-tertiary) 34%, var(--border-strong));
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-}
-
-.contact-panel {
-  background: color-mix(in srgb, var(--surface-strong) 85%, white 15%);
-}
-
-.form-field {
-  position: relative;
-}
-
-.form-input {
-  width: 100%;
-  border-radius: 1.5rem;
-  border: 1px solid var(--border-soft);
-  background: color-mix(in srgb, var(--surface-strong) 94%, white 6%);
-  padding: 1.4rem 1.15rem 0.9rem;
-  color: var(--text-strong);
-  outline: none;
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-}
-
-.form-input:focus {
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
-}
-
-.form-input::placeholder {
-  color: transparent;
-}
-
-.floating-label {
-  position: absolute;
-  left: 1.15rem;
-  top: 1.15rem;
-  pointer-events: none;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  transform-origin: left top;
-  transition: transform 160ms ease, color 160ms ease;
-}
-
-.form-input:placeholder-shown ~ .floating-label,
-.form-input:focus ~ .floating-label {
-  transform: translateY(-1.15rem) scale(0.88);
-  color: var(--accent-secondary);
-}
-
-.input-error {
-  border-color: rgba(239, 68, 68, 0.45);
-  box-shadow: 0 0 0 3px rgba(254, 202, 202, 0.25);
-}
-
-.primary-button {
-  background: linear-gradient(135deg, var(--accent-tertiary), var(--accent-strong));
-  transition: transform 200ms ease, filter 200ms ease;
-}
-
-.primary-button:hover {
-  transform: translateY(-1px);
-}
-
-.hero-status-indicator {
-  height: 0.75rem;
-  width: 0.75rem;
-  border-radius: 999px;
-  background: var(--accent-secondary);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--accent-secondary) 72%, transparent);
-}
-
-.hero-portrait-card {
-  min-height: 0;
-}
-
-.hero-image-shine {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(140deg, transparent 8%, rgba(255, 255, 255, 0.14) 34%, transparent 55%);
-  mix-blend-mode: screen;
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.hero-image-float {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hero-tech-icon {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-strong);
-  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.12));
-  animation: float-icon 6s ease-in-out infinite;
-}
-
-.hero-tech-icon-1 {
-  top: 1rem;
-  left: 1rem;
-  animation-delay: 0s;
-}
-
-.hero-tech-icon-2 {
-  top: 1.5rem;
-  right: 1.25rem;
-  animation-delay: 0.9s;
-}
-
-.hero-tech-icon-3 {
-  bottom: 2rem;
-  left: 2rem;
-  animation-delay: 0.4s;
-}
-
-.hero-tech-icon-4 {
-  bottom: 1.5rem;
-  right: 1.5rem;
-  animation-delay: 1.2s;
-}
-
-@keyframes float-icon {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes fade-in {
+  to {
     opacity: 1;
   }
-  50% {
-    transform: translateY(-10%);
-    opacity: 0.9;
+}
+
+/* Command palette: overlay fades, panel drops in a few pixels from where it opens. */
+.palette-overlay {
+  animation: fade-in 160ms var(--ease) both;
+  opacity: 0;
+}
+.palette-panel {
+  animation: palette-in 200ms var(--ease) both;
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
   }
 }
 
-.ambient-canvas {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -10;
+/* Light that travels around an element's border (hero panel; contact form while focused). */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
-
-.ambient-blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(110px);
-  opacity: 0.8;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-}
-
-.ambient-blob-a {
-  left: -10%;
-  top: -2rem;
-  height: 35rem;
-  width: 35rem;
-  background: color-mix(in srgb, var(--accent-strong) 8%, transparent);
-  animation: blob-drift-a 20s ease-in-out infinite alternate;
-}
-
-.ambient-blob-b {
-  right: -6%;
-  top: 12%;
-  height: 25rem;
-  width: 25rem;
-  background: color-mix(in srgb, var(--accent-secondary) 6%, transparent);
-  animation: blob-drift-b 28s ease-in-out infinite alternate;
-}
-
-.ambient-blob-c {
-  left: 30%;
-  bottom: -8%;
-  height: 30rem;
-  width: 30rem;
-  background: color-mix(in srgb, var(--accent-tertiary) 5%, transparent);
-  animation: blob-drift-c 26s ease-in-out infinite alternate;
-}
-
-.ambient-blob-d {
-  right: 18%;
-  bottom: 22%;
-  height: 20rem;
-  width: 20rem;
-  background: color-mix(in srgb, var(--text-strong) 3%, transparent);
-  animation: blob-drift-d 22s ease-in-out infinite alternate;
-}
-
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.34;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border-soft) 58%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border-soft) 58%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 78%);
-}
-
-.ambient-vignette {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at center, transparent 48%, rgba(5, 8, 22, 0.18) 100%);
-}
-
-.spotlight-panel {
-  --spotlight-x: 50%;
-  --spotlight-y: 50%;
-  --spotlight-opacity: 0;
+.glow-border {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 1.5rem;
-  border: 1px solid var(--border-soft);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-strong) 60%, transparent),
-    color-mix(in srgb, var(--surface) 40%, transparent)
-  );
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.05),
-    0 4px 16px rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(20px);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.spotlight-panel:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
-  transform: translateY(-2px);
-}
-
-.spotlight-panel::before {
+.glow-border::before {
   content: "";
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background:
-    radial-gradient(
-      420px circle at var(--spotlight-x) var(--spotlight-y),
-      var(--spotlight-color),
-      transparent 34%
-    );
-  opacity: var(--spotlight-opacity);
-  transition: opacity 320ms ease-out;
-  z-index: 0;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0 65%, var(--accent) 85%, transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 6s linear infinite;
+  transition: opacity 400ms var(--ease);
+}
+.glow-on-focus::before {
+  opacity: 0;
+  animation-duration: 3s;
+}
+.glow-on-focus:focus-within::before {
+  opacity: 1;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
 }
 
-.spotlight-panel::after {
+/* Hero "I build ..." rotator: holds each word, then slides up to the next. */
+.rotator {
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rotator-track {
+  display: flex;
+  flex-direction: column;
+  animation: rotate-words 10s var(--ease) infinite;
+}
+.rotator-track > span {
+  height: 1.25em;
+  line-height: 1.25em;
+  white-space: nowrap;
+}
+@keyframes rotate-words {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  25%,
+  45% {
+    transform: translateY(-1.25em);
+  }
+  50%,
+  70% {
+    transform: translateY(-2.5em);
+  }
+  75%,
+  95% {
+    transform: translateY(-3.75em);
+  }
+  100% {
+    transform: translateY(-5em);
+  }
+}
+
+/* Scroll cue at the bottom of the hero. */
+.scroll-cue-line {
+  animation: cue 1.8s var(--ease) infinite;
+}
+@keyframes cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+/* Scroll-in stagger. MotionLayer marks a container .stagger-wait only while it waits below the
+   fold, so anything it never sees (e.g. re-rendered by React) simply stays visible. */
+[data-stagger] > * {
+  transition:
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
+}
+[data-stagger].stagger-wait > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-stagger] > :nth-child(2) { transition-delay: 70ms; }
+[data-stagger] > :nth-child(3) { transition-delay: 140ms; }
+[data-stagger] > :nth-child(4) { transition-delay: 210ms; }
+[data-stagger] > :nth-child(5) { transition-delay: 280ms; }
+[data-stagger] > :nth-child(6) { transition-delay: 350ms; }
+[data-stagger] > :nth-child(7) { transition-delay: 420ms; }
+
+/* Contact fields: the label lights up with its focused field. */
+.field label {
+  transition: color 200ms var(--ease);
+}
+.field:focus-within label {
+  color: var(--accent);
+}
+.send-icon {
+  transition: transform 300ms var(--ease);
+}
+.send-button:hover .send-icon {
+  transform: translate(3px, -3px) rotate(-8deg);
+}
+.pop-in {
+  animation: pop-in 450ms var(--ease) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Chat widget. */
+.fab-in {
+  animation: rise 600ms var(--ease) 1.6s both;
+}
+.fab-ping {
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: ping-ring 2s var(--ease) 2.5s 3;
+}
+@keyframes ping-ring {
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+.chat-panel {
+  animation: chat-open 300ms var(--ease) both;
+}
+@keyframes chat-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+.chat-msg {
+  animation: rise 350ms var(--ease) both;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 900ms var(--ease) infinite;
+}
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Hero name: letters rise one after another. */
+.char {
+  display: inline-block;
+  animation: char-rise 700ms var(--ease) both;
+  animation-delay: calc(120ms + var(--c, 0) * 35ms);
+}
+@keyframes char-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em) rotate(4deg);
+  }
+}
+
+/* Cursor ring + trailing light. Only rendered for fine pointers (MotionLayer adds .has-cursor). */
+.cursor-ring,
+.cursor-light {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.has-cursor .cursor-ring,
+.has-cursor .cursor-light {
+  display: block;
+}
+.cursor-ring {
+  z-index: 70;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease),
+    scale 250ms var(--ease),
+    background-color 250ms var(--ease),
+    border-color 250ms var(--ease);
+}
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+.cursor-ring.is-active {
+  scale: 1.6;
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.cursor-light {
+  z-index: -1;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+}
+
+/* Spotlight cards: soft fill and a border glow that follow the pointer. */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before,
+[data-spotlight]::after {
   content: "";
   position: absolute;
-  inset: 1px;
-  border-radius: calc(1.75rem - 1px);
-  border: 1px solid color-mix(in srgb, var(--spotlight-edge) 72%, transparent);
-  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+  z-index: -1;
+}
+[data-spotlight]::before {
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+}
+[data-spotlight]::after {
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), var(--accent), transparent 65%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+[data-spotlight]:hover::before,
+[data-spotlight]:hover::after {
+  opacity: 1;
 }
 
-@keyframes blob-drift-a {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(10%, 6%, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(4%, 14%, 0) scale(0.96);
+/* Tilt toward the pointer (values set by MotionLayer). */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 500ms var(--ease);
+}
+[data-magnetic] {
+  transition:
+    translate 300ms var(--ease),
+    scale 150ms var(--ease),
+    opacity 150ms var(--ease);
+}
+
+/* Skills ticker. The second copy is aria-hidden; pauses on hover. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-@keyframes blob-drift-b {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-12%, -2%, 0) scale(1.1);
-  }
-  100% {
-    transform: translate3d(-6%, 12%, 0) scale(0.94);
-  }
-}
 
-@keyframes blob-drift-c {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.96);
-  }
-  50% {
-    transform: translate3d(-8%, -12%, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(10%, -6%, 0) scale(1);
-  }
-}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reading progress along the bottom of the nav. */
+    .scroll-progress {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+    }
 
-@keyframes blob-drift-d {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-6%, 8%, 0) scale(1.18);
-  }
-  100% {
-    transform: translate3d(6%, -2%, 0) scale(0.92);
+    /* Section headers and project blocks fade up once as they enter the viewport. */
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+    }
+
+    /* Project screenshots drift inside their frame: depth, not decoration. */
+    .media-drift {
+      animation: media-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    @keyframes media-drift {
+      from {
+        transform: translateY(-3%) scale(1.07);
+      }
+      to {
+        transform: translateY(3%) scale(1.07);
+      }
+    }
+
+    /* Hero background moves slower than the page as you leave it. */
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    @keyframes hero-drift {
+      to {
+        transform: translateY(22%);
+      }
+    }
   }
 }
 
@@ -592,36 +542,51 @@ select {
   html {
     scroll-behavior: auto;
   }
-
-  .ambient-blob,
-  .hero-button-primary,
-  .hero-button-secondary,
-  .hero-social-chip {
-    animation: none !important;
-    transform: none !important;
+  .rise,
+  .char,
+  .palette-overlay,
+  .palette-panel {
+    animation: none;
+    opacity: 1;
   }
-
-  .spotlight-panel::before {
-    opacity: 0.24;
+  .packet,
+  .scroll-progress,
+  .fab-ping {
+    display: none;
   }
-}
-
-@media (min-width: 640px) {
-  .grid-shell {
-    padding-inline: 2rem;
+  /* Infinite loops must stop outright: the duration override below would make them flicker. */
+  .glow-border::before,
+  .rotator-track,
+  .scroll-cue-line,
+  .typing-dot,
+  .fab-in,
+  .chat-panel,
+  .chat-msg,
+  .pop-in,
+  .animate-spin {
+    animation: none;
   }
-
-  .section-space {
-    padding-block: 6rem;
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
   }
-}
-
-@media (min-width: 1024px) {
-  .grid-shell {
-    padding-inline: 2.5rem;
+  .marquee-copy {
+    display: none;
   }
-
-  .section-space {
-    padding-block: 7rem;
+  [data-tilt] {
+    transform: none;
+  }
+  .wire,
+  .wire-end {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

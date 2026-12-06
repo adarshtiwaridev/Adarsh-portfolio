@@ -1,63 +1,20 @@
-import { useEffect, useState } from "react";
-
-import type { ThemeMode } from "@/types/home";
-
 const STORAGE_KEY = "portfolio-theme";
 
-function applyTheme(theme: ThemeMode) {
+/** Flip between the dark default and the light theme, persisting the choice. The toggle icon is pure CSS. */
+export function toggleTheme() {
   const root = document.documentElement;
-  root.classList.remove("light", "dark");
-  root.classList.add(theme);
-  root.style.colorScheme = theme;
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const next = root.classList.contains("light") ? "dark" : "light";
 
-  if (themeMeta instanceof HTMLMetaElement) {
-    themeMeta.content = theme === "dark" ? "#050816" : "#f8fafc";
+  root.classList.remove("light", "dark");
+  root.classList.add(next);
+  root.style.colorScheme = next;
+
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Storage can be blocked; the theme still applies for this visit.
   }
 }
 
-export function useTheme() {
-  const [theme, setTheme] = useState<ThemeMode>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const nextTheme = root.classList.contains("light") ? "light" : "dark";
-    applyTheme(nextTheme);
-    setTimeout(() => {
-      setTheme(nextTheme);
-      setMounted(true);
-    }, 0);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme: ThemeMode = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem(STORAGE_KEY, nextTheme);
-    applyTheme(nextTheme);
-  };
-
-  return {
-    mounted,
-    theme,
-    toggleTheme,
-  };
-}
-
-export const themeScript = `
-(() => {
-  const storageKey = "${STORAGE_KEY}";
-  const storedTheme = window.localStorage.getItem(storageKey);
-  const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-  const theme = storedTheme === "light" || storedTheme === "dark"
-    ? storedTheme
-    : systemPrefersLight
-      ? "light"
-      : "dark";
-
-  const root = document.documentElement;
-  root.classList.remove("light", "dark");
-  root.classList.add(theme);
-  root.style.colorScheme = theme;
-})();
-`;
+/** Runs before first paint to avoid a flash of the wrong theme. Dark unless the visitor chose light. */
+export const themeScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}")==="light"?"light":"dark";var r=document.documentElement;r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
