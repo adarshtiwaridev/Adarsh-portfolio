@@ -16,18 +16,21 @@ type ContactProps = {
 type Status = "idle" | "loading" | "success" | "error";
 type Errors = Partial<Record<keyof ContactFormValues, string>>;
 
-const emptyForm: ContactFormValues = { name: "", email: "", subject: "", message: "" };
+const emptyForm: ContactFormValues = { name: "", email: "", phone: "", company: "", subject: "", message: "" };
 
 const fieldClass =
   "mt-2 h-12 w-full rounded-lg border border-line-strong bg-bg px-4 text-base text-fg transition-colors duration-150 placeholder:text-muted/60 hover:border-fg/30 focus-visible:border-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/25 disabled:opacity-60 aria-[invalid=true]:border-red-500";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Optional; allows international formats like +91 98765 43210 or (555) 123-4567.
+const phonePattern = /^\+?[\d\s().-]{7,20}$/;
 
 function validate(values: ContactFormValues): Errors {
   const errors: Errors = {};
 
   if (!values.name.trim()) errors.name = "Enter your name.";
   if (!emailPattern.test(values.email.trim())) errors.email = "Enter a valid email address.";
+  if (values.phone.trim() && !phonePattern.test(values.phone.trim())) errors.phone = "Enter a valid phone number, or leave it blank.";
   if (!values.subject.trim()) errors.subject = "Enter a subject.";
   if (!values.message.trim()) errors.message = "Enter a message.";
 
@@ -68,12 +71,7 @@ export function Contact({ profile, socialLinks }: ContactProps) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-        }),
+        body: JSON.stringify(values),
       });
       const payload: { message?: string; success?: boolean } = await response.json().catch(() => ({}));
 
@@ -96,9 +94,12 @@ export function Contact({ profile, socialLinks }: ContactProps) {
     type: string;
     autoComplete: string;
     placeholder: string;
+    optional?: boolean;
   }[] = [
     { id: "name", label: "Name", type: "text", autoComplete: "name", placeholder: "Your name" },
     { id: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@company.com" },
+    { id: "phone", label: "Mobile number", type: "tel", autoComplete: "tel", placeholder: "+91 98765 43210", optional: true },
+    { id: "company", label: "Company", type: "text", autoComplete: "organization", placeholder: "Company name or website", optional: true },
     { id: "subject", label: "Subject", type: "text", autoComplete: "off", placeholder: "Freelance project or SDE-1 role" },
   ];
 
@@ -177,13 +178,14 @@ export function Contact({ profile, socialLinks }: ContactProps) {
         >
           <div className="sm:col-span-2">
             <h3 className="font-display text-2xl font-semibold tracking-tight">Send a message</h3>
-            <p className="mt-1 text-[15px] text-muted">All fields are required.</p>
+            <p className="mt-1 text-[15px] text-muted">Mobile number and company are optional.</p>
           </div>
 
           {fields.map((field) => (
             <div key={field.id} className={cn("field", field.id === "subject" && "sm:col-span-2")}>
               <label htmlFor={`contact-${field.id}`} className="text-[15px] font-medium">
                 {field.label}
+                {field.optional ? <span className="font-normal text-muted"> (optional)</span> : null}
               </label>
               <input
                 id={`contact-${field.id}`}

@@ -110,8 +110,10 @@ export type Project = {
 };
 
 export type ContactFormValues = {
+  company: string;
   email: string;
   message: string;
   name: string;
+  phone: string;
   subject: string;
 };

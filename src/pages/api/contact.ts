@@ -26,12 +26,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
   const name = field(req.body?.name, 100);
   const email = field(req.body?.email, 200);
+  const phone = field(req.body?.phone, 30);
+  const company = field(req.body?.company, 200);
   const subject = field(req.body?.subject, 200);
   const message = field(req.body?.message, 5000);
 
   if (!name) return res.status(400).json({ message: "Please provide your name.", success: false });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ message: "Please provide a valid email address.", success: false });
+  }
+  if (phone && !/^\+?[\d\s().-]{7,20}$/.test(phone)) {
+    return res.status(400).json({ message: "Please enter a valid phone number, or leave it blank.", success: false });
   }
   if (!subject) return res.status(400).json({ message: "Please provide a subject.", success: false });
   if (!message) return res.status(400).json({ message: "Please enter your message.", success: false });
@@ -57,7 +62,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       replyTo: email,
       to: profile.email,
       subject: `Portfolio Contact: ${subject}`,
-      text: `From: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
+      text: [
+        `From: ${name} <${email}>`,
+        `Mobile: ${phone || "not given"}`,
+        `Company: ${company || "not given"}`,
+        `Subject: ${subject}`,
+        "",
+        message,
+      ].join("\n"),
     });
 
     return res.status(200).json({ message: "Thanks for reaching out. I'll reply soon.", success: true });
