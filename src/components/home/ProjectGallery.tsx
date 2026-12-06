@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, ChevronDown, GitPullRequest, Github } from "lucide-react";
 
 import { Section } from "@/components/ui/Section";
-import { buttonPrimary, buttonSecondary } from "@/components/ui/styles";
+import { buttonPrimary, buttonSecondary, textLink } from "@/components/ui/styles";
 import { cn } from "@/lib/utils";
 import type { GalleryProject } from "@/types/home";
 
@@ -127,13 +127,62 @@ function GalleryCard({ project, wide, last }: { project: GalleryProject; wide: b
   );
 }
 
+const contributeSteps = [
+  { title: "Pick a project", detail: "Choose one below and open its code with View code." },
+  { title: "Run it locally", detail: "The README in each repo lists the setup steps and required environment variables." },
+  { title: "Make your change", detail: "Fork the repo, create a branch, then fix a bug, improve the docs or add a feature." },
+  { title: "Open a pull request", detail: "Explain what you changed and why. Found a bug or have an idea instead? Open an issue." },
+];
+
 export function ProjectGallery({ projects }: { projects: GalleryProject[] }) {
   return (
     <Section
-      id="more-projects"
-      title="More projects"
-      intro="Products, client platforms and experiments I've built. Each one links to its code, and to a live demo where one is up."
+      id="open-source"
+      title="Open Source & Projects"
+      intro="All the code is public on GitHub. Read it, learn from it, and send improvements: contributions are welcome."
     >
+      <details className="reveal group/how mb-8 rounded-2xl bg-surface/60 ring-1 ring-line/70 open:ring-accent/40">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-medium sm:px-7 [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-3">
+            <GitPullRequest size={18} aria-hidden="true" className="text-accent" />
+            How to contribute and learn from these projects
+          </span>
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className="shrink-0 text-muted transition-transform duration-200 group-open/how:rotate-180"
+          />
+        </summary>
+        <div className="border-t border-line/70 px-5 pb-6 pt-5 sm:px-7">
+          <ol className="grid gap-4 sm:grid-cols-2">
+            {contributeSteps.map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="font-display text-lg font-semibold tabular-nums text-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="block font-medium">{step.title}</span>
+                  <span className="mt-1 block text-[15px] text-muted">{step.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-[15px] text-muted">
+            New to pull requests?{" "}
+            <a
+              href="https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLink}
+            >
+              GitHub&apos;s step-by-step guide
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{" "}
+            walks through forking, branching and opening one.
+          </p>
+        </div>
+      </details>
+
       {/* Two wide cards, then three: a 6-column grid on desktop. */}
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {projects.map((project, index) => (
