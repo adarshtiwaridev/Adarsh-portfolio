@@ -109,6 +109,23 @@ export type Project = {
   status?: string;
 };
 
+/** Card in the "More projects" gallery. Every field is checked against the repo README. */
+export type GalleryProject = {
+  name: string;
+  description: string;
+  tags: string[];
+  repoHref: string;
+  /** Only set when the demo URL is verified to load. */
+  demoHref?: string;
+  /** SPDX id from the repo's license file. Without one the card says "Project", not "Open source". */
+  license?: string;
+  /** Card accent, any CSS color. */
+  accent: string;
+  /** Live screenshot. Without one the card draws `preview` in CSS. */
+  image?: { src: string; alt: string };
+  preview?: "platform" | "voice";
+};
+
 export type ContactFormValues = {
   company: string;
   email: string;

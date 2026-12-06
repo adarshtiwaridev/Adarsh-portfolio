@@ -6,6 +6,7 @@ import { Achievements } from "@/components/home/Achievements";
 import { Contact } from "@/components/home/Contact";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
+import { ProjectGallery } from "@/components/home/ProjectGallery";
 import { Projects } from "@/components/home/Projects";
 import { Services } from "@/components/home/Services";
 import { Skills } from "@/components/home/Skills";
@@ -16,6 +17,7 @@ import {
   certifications,
   commandActions,
   engineeringExperience,
+  galleryProjects,
   githubMetrics,
   githubUrl,
   heroHighlights,
@@ -137,6 +139,7 @@ export default function HomePage() {
           <About profile={profile} />
           <Skills categories={skillCategories} />
           <Projects projects={projects} />
+          <ProjectGallery projects={galleryProjects} />
           <Services services={services} />
           <Experience items={engineeringExperience} />
           <Achievements

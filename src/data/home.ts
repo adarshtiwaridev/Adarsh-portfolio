@@ -3,6 +3,7 @@ import type {
   Certification,
   CommandAction,
   ExperienceItem,
+  GalleryProject,
   GitHubMetric,
   HeroHighlight,
   NavItem,
@@ -164,12 +165,79 @@ export const projects: Project[] = [
     ],
     status: "Open source",
     stack: ["Next.js", "MongoDB", "Redux", "Tailwind CSS"],
-    // No `image` yet, so the site shows a labeled "Screenshot coming soon" placeholder.
-    // Add `image: { src, alt, width, height }` (file in public/projects) to replace it.
-    // TODO: add a live URL here when one exists; the Live button stays hidden until then.
-    href: "",
+    image: {
+      src: "/projects/aurakriti-1.webp",
+      alt: "Aurakriti live homepage: Heirloom Masterpieces for Sacred Moments, with jewellery categories in the menu",
+      width: 1440,
+      height: 900,
+    },
+    href: "https://aurakriti-s9va.vercel.app/",
     repoHref: "https://github.com/adarshtiwaridev/Aurakriti",
     ctaLabel: "Live demo",
+  },
+];
+
+// "More projects" gallery. Descriptions and tags come from each repo's README (checked 2026-12-06).
+// Demo links only where the URL loaded; licenses from GitHub (only Aurakriti has one).
+export const galleryProjects: GalleryProject[] = [
+  {
+    name: "TaskFlow AI",
+    description:
+      "A real-time team task board. Changes sync instantly for everyone on the board, and AI breaks a big goal into prioritized subtasks.",
+    tags: ["React", "TypeScript", "Express", "Socket.io", "Redis", "PostgreSQL"],
+    repoHref: "https://github.com/adarshtiwaridev/Taskflow-Ai",
+    demoHref: "https://taskflow-ai-murex.vercel.app",
+    accent: "#2fbf8f",
+    image: {
+      src: "/projects/taskflow-1.webp",
+      alt: "TaskFlow AI live demo: the Real-Time Team Board with a task input, priority filter and AI Task Breakdown button",
+    },
+  },
+  {
+    name: "Arkynix",
+    description:
+      "A Next.js web platform I lead as CTO: system design, authentication and full-stack development. In active development.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Node.js"],
+    repoHref: "https://github.com/adarshtiwaridev/arkynix",
+    // arkynix.com is listed on the repo but serves an invalid SSL certificate, so no demo button.
+    accent: "#9b87f5",
+    preview: "platform",
+  },
+  {
+    name: "Shyam RO Shopping",
+    description:
+      "An online store and service platform for water purifiers: buy products, configure a custom RO system, pay online and book maintenance.",
+    tags: ["Next.js", "Redux Toolkit", "MongoDB", "Razorpay"],
+    repoHref: "https://github.com/adarshtiwaridev/Shyam-Ro-shopping",
+    demoHref: "https://shyam-ro-shopping.vercel.app",
+    accent: "#3d8bfd",
+    image: {
+      src: "/projects/shyam-ro-1.webp",
+      alt: "Shyam RO Shopping live homepage: Pure Water for Healthy Life, with Customize Your RO and Explore Products buttons",
+    },
+  },
+  {
+    name: "Aurakriti",
+    description:
+      "A jewellery e-commerce store with a seller dashboard, online payments, PDF invoices and an AI product recommendation chatbot.",
+    tags: ["Next.js", "MongoDB", "Redux Toolkit", "Razorpay"],
+    repoHref: "https://github.com/adarshtiwaridev/Aurakriti",
+    demoHref: "https://aurakriti-s9va.vercel.app/",
+    license: "Apache-2.0",
+    accent: "#d4a94e",
+    image: {
+      src: "/projects/aurakriti-1.webp",
+      alt: "Aurakriti live homepage: Heirloom Masterpieces for Sacred Moments, with jewellery categories in the menu",
+    },
+  },
+  {
+    name: "AI Voice Agent",
+    description:
+      "An AI agent that places outbound phone calls and holds a natural conversation, with LiveKit for real-time audio, Deepgram for speech and Groq's Llama 3.3.",
+    tags: ["Python", "LiveKit", "Deepgram", "Groq"],
+    repoHref: "https://github.com/adarshtiwaridev/Ai-Voice-agent",
+    accent: "#f0805f",
+    preview: "voice",
   },
 ];
 

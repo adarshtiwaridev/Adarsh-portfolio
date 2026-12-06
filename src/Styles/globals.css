@@ -590,3 +590,20 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* "More projects" gallery: dot field behind drawn previews, and a slow voice waveform. */
+.hero-field-soft {
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-wave {
+    transform-origin: center;
+    animation: gallery-wave 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes gallery-wave {
+    to {
+      transform: scaleY(0.45);
+    }
+  }
+}
